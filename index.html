@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Parrucchiere Uomo — Bologna</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--purple:#c084fc;--dark:#1a1a1a;--light:#faf9f7}
+body{font-family:'Inter',sans-serif;background:var(--light);color:var(--dark)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif}
+#buy-banner{position:fixed;top:0;left:0;width:100%;background:#000;color:#fff;z-index:9999;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#buy-banner p{font-size:14px}
+#buy-banner a{background:#ff4d00;color:#fff;text-decoration:none;padding:8px 18px;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap;flex-shrink:0}
+@media(max-width:600px){#buy-banner .dt{display:none}}
+@media(min-width:601px){#buy-banner .mob{display:none}}
+.hero{height:100vh;background:url('https://maps.googleapis.com/maps/api/place/photo?maxwidth=1920&photoreference=Ab43m-tYc3gxOrS3LiP4MCYc50LnlyZm1yMKd5z91OqH_dmDzLazAk3-fM_LncSm00i1iroJ9V4k_AQb1BYzTnJd6atOmel9UV8mVkh7vvv1F3k_od6hvsNAem2ce7qEzMKHqupnCHAQoUyIM1yHDs0NCULOPUbOdQmVaohFUAPeac8Ya0sS21nZ0BwqHlkC1PNe2d63jXRlk1-XmfAH6xw5QPcZvI1CeToc1ecLezBfLVrIEmn-JBKtAgdK41DhfYEg3eTNCdTddkhKyPXehPYP6kC8bFXT7Z4TcWEG0ujIUlHhKg&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM') center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;margin-top:44px}
+.hero::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.48)}
+.hero-c{position:relative;z-index:1;color:#fff;padding:0 20px}
+.hero-c h1{font-size:clamp(2.2rem,6vw,5rem);font-weight:300;letter-spacing:.04em}
+.hero-c p{font-size:1.05rem;margin-top:10px;opacity:.9}
+.hero-c .stars{margin-top:14px;font-size:1.1rem;color:#ffd700}
+.hero-c a.cta{display:inline-block;margin-top:24px;padding:13px 34px;background:var(--purple);color:#fff;text-decoration:none;border-radius:2px;font-size:.95rem;letter-spacing:.06em}
+.numeri{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:3px solid var(--purple)}
+@media(max-width:600px){.numeri{grid-template-columns:repeat(2,1fr)}}
+.num{padding:36px 16px;text-align:center;border-right:1px solid #eee}
+.num:last-child{border-right:none}
+.num span{display:block;font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--purple);font-weight:300}
+.num p{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#666;margin-top:5px}
+.sec{padding:72px 5% 56px}
+.sec-t{font-size:clamp(1.8rem,4vw,3rem);font-weight:300;text-align:center;margin-bottom:10px}
+.sec-s{text-align:center;color:#666;font-size:.92rem;margin-bottom:44px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1100px;margin:0 auto}
+.sc{background:#fff;padding:30px;border-radius:3px;border-left:3px solid var(--purple);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.sc h3{font-size:1.25rem;font-weight:400;margin-bottom:8px}
+.sc p{color:#666;font-size:.88rem;line-height:1.6;margin-bottom:14px}
+.sc .price{font-size:1.35rem;color:var(--purple);font-family:'Cormorant Garamond',serif}
+.about{background:#fff;padding:72px 5%}
+.about-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:768px){.about-in{grid-template-columns:1fr}}
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.about-imgs img{width:100%;height:190px;object-fit:cover;border-radius:2px}
+.about-imgs img:first-child{grid-column:1/-1;height:240px}
+.about-t h2{font-size:2.2rem;font-weight:300;margin-bottom:18px}
+.about-t p{color:#555;line-height:1.8;margin-bottom:14px}
+.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+@media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.gallery img{width:100%;height:200px;object-fit:cover}
+.testi{background:var(--purple);padding:72px 5%;color:#fff}
+.testi .sec-t{color:#fff}
+.testi .sec-s{color:rgba(255,255,255,.8)}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1000px;margin:0 auto}
+.tc{background:rgba(255,255,255,.12);padding:26px;border-radius:3px}
+.tc p{font-style:italic;line-height:1.7;margin-bottom:14px;font-family:'Cormorant Garamond',serif;font-size:1.05rem}
+.tc .name{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.tc .stars{color:#ffd700;margin-bottom:8px}
+.orari{background:#fff;padding:72px 5%}
+.orari table{width:100%;max-width:560px;border-collapse:collapse;margin:28px auto 0}
+.orari td{padding:13px 0;border-bottom:1px solid #eee;font-size:.92rem}
+.orari td:last-child{text-align:right;color:var(--purple)}
+.faq{padding:72px 5%;background:var(--light)}
+.faq-in{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid #e0e0e0;padding:18px 0}
+details summary{font-size:1rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details summary::after{content:'+';font-size:1.3rem;color:var(--purple)}
+details[open] summary::after{content:'−'}
+details p{color:#555;line-height:1.7;margin-top:12px;font-size:.92rem}
+#map{height:380px;width:100%}
+.contatti{background:#1a1a1a;color:#fff;padding:56px 5%;text-align:center}
+.contatti h2{font-size:1.9rem;font-weight:300;margin-bottom:8px}
+.contatti p{color:#aaa;margin-bottom:5px}
+.contatti a{color:var(--purple);text-decoration:none}
+footer{background:#111;color:#666;text-align:center;padding:22px;font-size:.78rem}
+footer a{color:#888;cursor:pointer}
+.wa{position:fixed;bottom:22px;right:22px;background:#25D366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:24px;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:8888}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.modal-box{background:#fff;padding:36px;max-width:580px;width:90%;max-height:80vh;overflow-y:auto;border-radius:3px}
+.modal-box h3{margin-bottom:14px;font-size:1.5rem;font-weight:300}
+.modal-box p{color:#555;line-height:1.7;font-size:.88rem;margin-bottom:8px}
+.modal-close{float:right;background:none;border:1px solid #ccc;padding:5px 12px;cursor:pointer;border-radius:2px}
+</style>
+</head>
+<body>
+<div id="buy-banner">
+  <p class="dt">Ti piace questo sito? Il tuo potrebbe essere identico — online in 5 giorni per €99</p>
+  <p class="mob">Vuoi un sito così? €99</p>
+  <a href="https://buy.stripe.com/8x25kC7mo39M0bN1Mv1B601" target="_blank">Inizia ora →</a>
+</div>
+<section class="hero">
+  <div class="hero-c">
+    <h1>Parrucchiere Uomo</h1>
+    <p>Via dell'Indipendenza, 7 · Bologna</p>
+    <div class="stars">★★★½ 3.6 · 9 recensioni Google</div>
+    <a href="https://wa.me/393803641431" class="cta" target="_blank">Prenota su WhatsApp</a>
+  </div>
+</section>
+<div class="numeri">
+  <div class="num"><span>3.6</span><p>Rating Google</p></div>
+  <div class="num"><span>9</span><p>Recensioni</p></div>
+  <div class="num"><span>15+</span><p>Anni esperienza</p></div>
+  <div class="num"><span>Bologna</span><p>Città</p></div>
+</div>
+<section class="sec" style="background:var(--light)">
+  <h2 class="sec-t">I Nostri Servizi</h2>
+  <p class="sec-s">Trattamenti professionali per ogni esigenza</p>
+  <div class="services">
+    <div class="sc"><h3>Taglio Donna</h3><p>Taglio su misura con consulenza personalizzata.</p><div class="price">da €35</div></div>
+    <div class="sc"><h3>Colore & Meches</h3><p>Colorazioni professionali con prodotti di alta qualità.</p><div class="price">da €55</div></div>
+    <div class="sc"><h3>Piega & Styling</h3><p>Piega professionale per ogni occasione.</p><div class="price">da €20</div></div>
+    <div class="sc"><h3>Trattamenti Capelli</h3><p>Maschere nutrienti, cheratina e ricostruzione.</p><div class="price">da €30</div></div>
+    <div class="sc"><h3>Taglio Uomo</h3><p>Taglio classico o moderno con finiture impeccabili.</p><div class="price">da €20</div></div>
+    <div class="sc"><h3>Acconciature Sposa</h3><p>Acconciature per matrimoni ed eventi speciali.</p><div class="price">da €80</div></div>
+  </div>
+</section>
+<section class="about">
+  <div class="about-in">
+    <div class="about-imgs">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-tYc3gxOrS3LiP4MCYc50LnlyZm1yMKd5z91OqH_dmDzLazAk3-fM_LncSm00i1iroJ9V4k_AQb1BYzTnJd6atOmel9UV8mVkh7vvv1F3k_od6hvsNAem2ce7qEzMKHqupnCHAQoUyIM1yHDs0NCULOPUbOdQmVaohFUAPeac8Ya0sS21nZ0BwqHlkC1PNe2d63jXRlk1-XmfAH6xw5QPcZvI1CeToc1ecLezBfLVrIEmn-JBKtAgdK41DhfYEg3eTNCdTddkhKyPXehPYP6kC8bFXT7Z4TcWEG0ujIUlHhKg&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Salone" loading="lazy">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-tfNBbRdmfa2TiNiPOWBxL8JSvWmagAUvhZTIT5mp0NlLYOvk3fIlUUKxebWuVrNQn4sOplbrfYkCOo7sCZWnsoVZGDqn1kwLAzi0Gm4knpm-e6lNQXAlyOEEZ_cTtCjEg-gKanUTtlwtQGxxY-i9oDrn_VOpfaIk9WiM3krnFM9V-qicH7Nc5RXl9HM9fyqk1HYnIMVkfbo55leHoSS3MjgY1vHjDb25ZqdV90B9omEwIIvK63wwgJXerD4du-DK5WHvmEhNdTIahKw2Bl2TPBegTi0z1isNU1UPEmDFK8tD-l_3FWP4L9km9fBHdD7zYZwvBRFdmttkH004bkJhErt2S0iBCr1Pob8WPxPpe8Xt_npLylkFKk9Hj17QgexR1aZVLSG4brXCgvh_YzVJ_2kfz9-j3aOv4v1WayQnKZaw&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Team" loading="lazy">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-uoq0RS0DuMr-v3t1gtB5mlpxA2myw1Tonj47aVedLpgCrzp9hnq5GvqzH3bPSdGqCb_Z-b0qZYIXVH4kj8eQKWHAyp1GMyZz2xvrZJp-hvOOPZtX2Vd8voLssxL6-1DVWznaD6GQEgpaJWPUXNZKAB3E3Jxympg8iF2U8cEaJarnwCKgD2P5tmhZPlLCwdQTCYn4pfKo2HzAEHPV18GzVU68s4ilt8YxVgwsg-3qOrNUJDN2-K-fU8-sp2ih4sxCTqprCWstOd6ificKObuuolCD_R7sNyr0zDos8biK9cMQ&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Lavoro" loading="lazy">
+    </div>
+    <div class="about-t">
+      <h2>Chi Siamo</h2>
+      <p>Siamo un salone con oltre 15 anni di esperienza nel cuore di Bologna. La nostra passione per i capelli si riflette in ogni servizio.</p>
+      <p>Il nostro team si aggiorna costantemente sulle ultime tendenze per offrirti sempre il meglio.</p>
+      <p>Utilizziamo solo prodotti di qualità professionale, rispettosi dei capelli e dell'ambiente.</p>
+    </div>
+  </div>
+</section>
+<div class="gallery"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-tfNBbRdmfa2TiNiPOWBxL8JSvWmagAUvhZTIT5mp0NlLYOvk3fIlUUKxebWuVrNQn4sOplbrfYkCOo7sCZWnsoVZGDqn1kwLAzi0Gm4knpm-e6lNQXAlyOEEZ_cTtCjEg-gKanUTtlwtQGxxY-i9oDrn_VOpfaIk9WiM3krnFM9V-qicH7Nc5RXl9HM9fyqk1HYnIMVkfbo55leHoSS3MjgY1vHjDb25ZqdV90B9omEwIIvK63wwgJXerD4du-DK5WHvmEhNdTIahKw2Bl2TPBegTi0z1isNU1UPEmDFK8tD-l_3FWP4L9km9fBHdD7zYZwvBRFdmttkH004bkJhErt2S0iBCr1Pob8WPxPpe8Xt_npLylkFKk9Hj17QgexR1aZVLSG4brXCgvh_YzVJ_2kfz9-j3aOv4v1WayQnKZaw&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-uoq0RS0DuMr-v3t1gtB5mlpxA2myw1Tonj47aVedLpgCrzp9hnq5GvqzH3bPSdGqCb_Z-b0qZYIXVH4kj8eQKWHAyp1GMyZz2xvrZJp-hvOOPZtX2Vd8voLssxL6-1DVWznaD6GQEgpaJWPUXNZKAB3E3Jxympg8iF2U8cEaJarnwCKgD2P5tmhZPlLCwdQTCYn4pfKo2HzAEHPV18GzVU68s4ilt8YxVgwsg-3qOrNUJDN2-K-fU8-sp2ih4sxCTqprCWstOd6ificKObuuolCD_R7sNyr0zDos8biK9cMQ&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-sl3D_E_aOhoEYHKxLO_3vNBd875BMFYv58Fmcr5ylScBkSYOxwlshBkwb8_cue2kMX8HCMZMJP7Af5NaWmX4OstBxByyYd2vdiCVmi8b59Q7zuMilHDCDqPG3kRDg-qbmK90qEkjd_985esqMD5FnCOOvbVD3AmX3bm27munYv2_iUZMJEi8sAg5WQyb_u0Ve383qSjkSHpkaZ2zCweXSElbugbVUqiaWOo5XcexuSUrz04B_XmYbkwMYJc3a-JpunBuClA4vq4Fu6jEd9uohXUN1gGzSOi0vut89byKoENDteVOoThdiMzY5pCXjFfe7g2xPG-z4e0QRO9_h7eQhmTUjsHJMvXm8Kug5WuLbIN51gFa1vldNk6DmkWw9B6SNnq8p1_nnAW60Ek1ekXbFZ8d2glt6OMVY91d8gnGs&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-s2ESixSCJtI4-fPcbDXtilWZ5UaV6CWG0lBucKycf1C30AJZzKy88Pt9FakcWAh1bX5O0xH2OKDhaOitXBMi5Q_5yG3Ywn3Q3efCnq7uCQFZKl6t4iiz17hnmBFrFgoXBs0W09Q7yls8vQNqas_XuPTRphl2FzQm68bDSsZMpXrBCMvvAWwSznUje9Vt_Odpv6h0W5ChEg0ZK4y5Zmlu0544BKDui1C2j2ErIIFeYfAefX_Q_wJpMp_nHejwPn0L7MlovzmqGqGleYqvyTFippJ63JQUvdNr7t53mBJy0WooJcsDwTCuiGNolutYlGXETHWvKTa4Lz34HciNJwnGdYoU5ltq9tv0-16-i1_sye8HbV8FYTRCbzFo_nngF7ntpT9B4LgPx6Z9Pjys4KGG8j1aCejVMRuo2yGuZ7Z7U&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-vY3nTfESkWQb1p4fZvGhJ9WzL50U727HWgk2i531csHrSnjIvlZ0hcMAjueuTKJMi21RJpPETohAosN67mclwijJf79i7fTMLsTIDIHVcUB54_c2feSglfT9L8Ha2x-gEcod3RBnw5jGZVFdNHYSyfYp0Nf-GFMYKtAJ631mtB3jyijSMS-gEMDuNg1pU0vdx6YLLFeDiOIw_0K1oFb_Ftgdp0ZYJnqQxW9pSAE3ZxM_3MbbMhayd4tb6M0W4nRRNPmVZ5K9XuMmzQLO8ultP7hvfVj_nnDS_5t6R81hD6vg&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"></div>
+<section class="testi">
+  <h2 class="sec-t">Cosa Dicono di Noi</h2>
+  <p class="sec-s">Recensioni reali da Google Maps</p>
+  <div class="tg"><div class="tc"><div class="stars">★★☆☆☆</div><p>"L'unico negozio dove il barbiere ignora i clienti e si fa i fatti suoi,
+Uno dei due barbieri impegna circa 1 ora a taglio, e non sembra interessarsi dei clienti che aspettano.
+Complimenti"</p><div class="name">— Eduard Calota</div></div>
+<div class="tc"><div class="stars">★★★★★</div><p>"Personale cordiale e preparato.
+Prezzi nella media"</p><div class="name">— Nathan</div></div>
+<div class="tc"><div class="stars">★☆☆☆☆</div><p>"Non mi a piaciuto"</p><div class="name">— Gaia Benedetti</div></div>
+</div>
+</section>
+<section class="orari">
+  <h2 class="sec-t">Orari di Apertura</h2>
+  <table>
+    <tr><td>Lunedì</td><td>Chiuso</td></tr>
+    <tr><td>Martedì</td><td>09:00 – 18:30</td></tr>
+    <tr><td>Mercoledì</td><td>09:00 – 18:30</td></tr>
+    <tr><td>Giovedì</td><td>09:00 – 18:30</td></tr>
+    <tr><td>Venerdì</td><td>09:00 – 19:00</td></tr>
+    <tr><td>Sabato</td><td>08:30 – 17:00</td></tr>
+    <tr><td>Domenica</td><td>Chiuso</td></tr>
+  </table>
+</section>
+<section class="faq">
+  <div class="faq-in">
+    <h2 class="sec-t">Domande Frequenti</h2>
+    <details><summary>Devo prenotare in anticipo?</summary><p>Consigliamo sempre di prenotare per garantire la disponibilità. Accettiamo anche clienti senza appuntamento quando possibile.</p></details>
+    <details><summary>Quanto dura un trattamento colore?</summary><p>Un colore completo richiede in media 2-3 ore. Per meches o balayage, prevedere 3-4 ore.</p></details>
+    <details><summary>Usate prodotti senza ammoniaca?</summary><p>Sì, offriamo sia colorazioni tradizionali che alternative senza ammoniaca per capelli sensibili.</p></details>
+    <details><summary>Fate acconciature per matrimoni?</summary><p>Assolutamente sì! Offriamo un servizio completo per sposa con prova acconciatura inclusa.</p></details>
+    <details><summary>Quali metodi di pagamento accettate?</summary><p>Accettiamo contanti, carte di credito/debito e pagamenti digitali (Apple Pay, Google Pay).</p></details>
+  </div>
+</section>
+<div id="map"></div>
+<script>
+var map=L.map('map').setView([44.495442,11.342903],15);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+L.marker([44.495442,11.342903]).addTo(map).bindPopup('<b>Parrucchiere Uomo</b><br>Via dell'Indipendenza, 7').openPopup();
+</script>
+<section class="contatti">
+  <h2>Contattaci</h2>
+  <p style="margin-top:14px">Via dell'Indipendenza, 7, 40125 Bologna</p>
+  <p><a href="tel:+39 380 364 1431">+39 380 364 1431</a></p>
+  <p style="margin-top:18px"><a href="https://wa.me/393803641431" target="_blank" style="background:var(--purple);color:#fff;padding:11px 26px;border-radius:2px;text-decoration:none;display:inline-block">Scrivici su WhatsApp</a></p>
+</section>
+<footer>
+  <p>© 2025 Parrucchiere Uomo · Via dell'Indipendenza, 7, 40125 Bologna · <a onclick="document.getElementById('pm').classList.add('open')">Privacy Policy</a></p>
+</footer>
+<div id="pm" class="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('pm').classList.remove('open')">Chiudi</button>
+    <h3>Privacy Policy</h3>
+    <p>Questo sito non raccoglie dati personali, non usa cookie di profilazione e non effettua tracking analytics.</p>
+    <p>Titolare: Parrucchiere Uomo, Via dell'Indipendenza, 7, 40125 Bologna. Contatto: <a href="tel:+39 380 364 1431">+39 380 364 1431</a>.</p>
+    <p>Ultimo aggiornamento: maggio 2025.</p>
+  </div>
+</div>
+<a href="https://wa.me/393803641431" class="wa" target="_blank">&#x1F4AC;</a>
+</body></html>
