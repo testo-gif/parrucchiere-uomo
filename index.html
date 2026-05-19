@@ -9,15 +9,15 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--purple:#c084fc;--dark:#1a1a1a;--light:#faf9f7}
+:root{--purple:#c084fc;--dark:#1a1a1a;--light:#faf9f7;--call-green:#1a5c2a;--wa-green:#25D366}
 body{font-family:'Inter',sans-serif;background:var(--light);color:var(--dark)}
 h1,h2,h3,h4{font-family:'Cormorant Garamond',serif}
 #buy-banner{position:fixed;top:0;left:0;width:100%;background:#000;color:#fff;z-index:9999;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #buy-banner p{font-size:14px}
-#buy-banner a{background:#ff4d00;color:#fff;text-decoration:none;padding:8px 18px;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap;flex-shrink:0}
+#buy-banner a.stripe{background:#ff4d00;color:#fff;text-decoration:none;padding:8px 18px;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap;flex-shrink:0}
 @media(max-width:600px){#buy-banner .dt{display:none}}
 @media(min-width:601px){#buy-banner .mob{display:none}}
-.hero{height:100vh;background:url('https://maps.googleapis.com/maps/api/place/photo?maxwidth=1920&photoreference=Ab43m-tYc3gxOrS3LiP4MCYc50LnlyZm1yMKd5z91OqH_dmDzLazAk3-fM_LncSm00i1iroJ9V4k_AQb1BYzTnJd6atOmel9UV8mVkh7vvv1F3k_od6hvsNAem2ce7qEzMKHqupnCHAQoUyIM1yHDs0NCULOPUbOdQmVaohFUAPeac8Ya0sS21nZ0BwqHlkC1PNe2d63jXRlk1-XmfAH6xw5QPcZvI1CeToc1ecLezBfLVrIEmn-JBKtAgdK41DhfYEg3eTNCdTddkhKyPXehPYP6kC8bFXT7Z4TcWEG0ujIUlHhKg&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM') center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;margin-top:44px}
+.hero{height:100vh;background:url('https://maps.googleapis.com/maps/api/place/photo?maxwidth=1920&photoreference=Ab43m-ul0cK4WGJdvIjzhsTckz7peKPzmMig97GBox3e_ezd-3U2V8e_oP-VrizoA46DCkBn_j-zL0_oTl_kp-EyqwBQy-d-V4xpIAkQrVaFwYBrtARalfaTUEsmLZwS8_2truNyg_r_n7l6mwSuTtjz0Y09xBPJY5x7Li3P7gf52hM2pRBgmpeVfUAv-1GuA8Pe0e5GC5__T1BGZ_Zxm3SaRFgYgqN-1DSzPqcasvrvw7uuEJGZSWeGLgp2H88nCeerwJKponnx5NtDMx-zU7c13sjA9HLuOQEP2ZoW1_4sOc79-Q&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM') center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;margin-top:44px}
 .hero::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.48)}
 .hero-c{position:relative;z-index:1;color:#fff;padding:0 20px}
 .hero-c h1{font-size:clamp(2.2rem,6vw,5rem);font-weight:300;letter-spacing:.04em}
@@ -49,14 +49,26 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif}
 .gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
 @media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
 .gallery img{width:100%;height:200px;object-fit:cover}
-.testi{background:var(--purple);padding:72px 5%;color:#fff}
-.testi .sec-t{color:#fff}
-.testi .sec-s{color:rgba(255,255,255,.8)}
-.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1000px;margin:0 auto}
-.tc{background:rgba(255,255,255,.12);padding:26px;border-radius:3px}
-.tc p{font-style:italic;line-height:1.7;margin-bottom:14px;font-family:'Cormorant Garamond',serif;font-size:1.05rem}
-.tc .name{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
-.tc .stars{color:#ffd700;margin-bottom:8px}
+.recensioni{background:var(--light);padding:72px 5%}
+.rec-inner{max-width:1100px;margin:0 auto}
+.rec-top{display:flex;align-items:flex-start;gap:40px;margin-bottom:40px;flex-wrap:wrap}
+.rec-score .big-num{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;line-height:1;color:var(--dark)}
+.rec-score .big-stars{font-size:1.4rem;color:#f59e0b;margin:4px 0}
+.rec-score .rec-count{font-size:.85rem;color:#666}
+.rec-divider{width:1px;background:#ddd;height:80px;margin:0 20px;align-self:center}
+.rec-title h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;line-height:1.2}
+.rec-track{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:700px){.rec-track{grid-template-columns:1fr}}
+.rev-card{background:#fff;border:1px solid #e8e8e8;border-radius:8px;padding:24px;position:relative;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.rev-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.rev-meta .rev-name{font-weight:600;font-size:.95rem}
+.rev-meta .rev-when{font-size:.8rem;color:#888;margin-top:2px}
+.rev-stars{font-size:1rem;color:#f59e0b;margin-bottom:10px}
+.rev-text{font-size:.9rem;line-height:1.65;color:#444;font-style:italic}
+.rev-g{position:absolute;bottom:16px;right:16px}
+.rec-nav{display:flex;gap:10px;margin-top:24px}
+.rec-nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid #ccc;background:#fff;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:border-color .2s}
+.rec-nav button:hover{border-color:var(--purple)}
 .orari{background:#fff;padding:72px 5%}
 .orari table{width:100%;max-width:560px;border-collapse:collapse;margin:28px auto 0}
 .orari td{padding:13px 0;border-bottom:1px solid #eee;font-size:.92rem}
@@ -75,7 +87,12 @@ details p{color:#555;line-height:1.7;margin-top:12px;font-size:.92rem}
 .contatti a{color:var(--purple);text-decoration:none}
 footer{background:#111;color:#666;text-align:center;padding:22px;font-size:.78rem}
 footer a{color:#888;cursor:pointer}
-.wa{position:fixed;bottom:22px;right:22px;background:#25D366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:24px;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:8888}
+/* STICKY BUTTONS */
+.sticky-btn{position:fixed;bottom:22px;right:22px;width:auto;min-width:54px;height:54px;border-radius:28px;display:flex;align-items:center;gap:8px;padding:0 18px 0 14px;text-decoration:none;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:8888;color:#fff;transition:transform .2s}
+.sticky-btn:hover{transform:scale(1.05)}
+.sticky-btn span{white-space:nowrap}
+.sticky-call{background:var(--call-green)}
+.sticky-wa{background:var(--wa-green)}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;align-items:center;justify-content:center}
 .modal.open{display:flex}
 .modal-box{background:#fff;padding:36px;max-width:580px;width:90%;max-height:80vh;overflow-y:auto;border-radius:3px}
@@ -88,7 +105,7 @@ footer a{color:#888;cursor:pointer}
 <div id="buy-banner">
   <p class="dt">Ti piace questo sito? Il tuo potrebbe essere identico — online in 5 giorni per €99</p>
   <p class="mob">Vuoi un sito così? €99</p>
-  <a href="https://buy.stripe.com/8x25kC7mo39M0bN1Mv1B601" target="_blank">Inizia ora →</a>
+  <a href="https://buy.stripe.com/8x25kC7mo39M0bN1Mv1B601" target="_blank" class="stripe">Inizia ora →</a>
 </div>
 <section class="hero">
   <div class="hero-c">
@@ -119,9 +136,9 @@ footer a{color:#888;cursor:pointer}
 <section class="about">
   <div class="about-in">
     <div class="about-imgs">
-      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-tYc3gxOrS3LiP4MCYc50LnlyZm1yMKd5z91OqH_dmDzLazAk3-fM_LncSm00i1iroJ9V4k_AQb1BYzTnJd6atOmel9UV8mVkh7vvv1F3k_od6hvsNAem2ce7qEzMKHqupnCHAQoUyIM1yHDs0NCULOPUbOdQmVaohFUAPeac8Ya0sS21nZ0BwqHlkC1PNe2d63jXRlk1-XmfAH6xw5QPcZvI1CeToc1ecLezBfLVrIEmn-JBKtAgdK41DhfYEg3eTNCdTddkhKyPXehPYP6kC8bFXT7Z4TcWEG0ujIUlHhKg&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Salone" loading="lazy">
-      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-tfNBbRdmfa2TiNiPOWBxL8JSvWmagAUvhZTIT5mp0NlLYOvk3fIlUUKxebWuVrNQn4sOplbrfYkCOo7sCZWnsoVZGDqn1kwLAzi0Gm4knpm-e6lNQXAlyOEEZ_cTtCjEg-gKanUTtlwtQGxxY-i9oDrn_VOpfaIk9WiM3krnFM9V-qicH7Nc5RXl9HM9fyqk1HYnIMVkfbo55leHoSS3MjgY1vHjDb25ZqdV90B9omEwIIvK63wwgJXerD4du-DK5WHvmEhNdTIahKw2Bl2TPBegTi0z1isNU1UPEmDFK8tD-l_3FWP4L9km9fBHdD7zYZwvBRFdmttkH004bkJhErt2S0iBCr1Pob8WPxPpe8Xt_npLylkFKk9Hj17QgexR1aZVLSG4brXCgvh_YzVJ_2kfz9-j3aOv4v1WayQnKZaw&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Team" loading="lazy">
-      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-uoq0RS0DuMr-v3t1gtB5mlpxA2myw1Tonj47aVedLpgCrzp9hnq5GvqzH3bPSdGqCb_Z-b0qZYIXVH4kj8eQKWHAyp1GMyZz2xvrZJp-hvOOPZtX2Vd8voLssxL6-1DVWznaD6GQEgpaJWPUXNZKAB3E3Jxympg8iF2U8cEaJarnwCKgD2P5tmhZPlLCwdQTCYn4pfKo2HzAEHPV18GzVU68s4ilt8YxVgwsg-3qOrNUJDN2-K-fU8-sp2ih4sxCTqprCWstOd6ificKObuuolCD_R7sNyr0zDos8biK9cMQ&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Lavoro" loading="lazy">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-ul0cK4WGJdvIjzhsTckz7peKPzmMig97GBox3e_ezd-3U2V8e_oP-VrizoA46DCkBn_j-zL0_oTl_kp-EyqwBQy-d-V4xpIAkQrVaFwYBrtARalfaTUEsmLZwS8_2truNyg_r_n7l6mwSuTtjz0Y09xBPJY5x7Li3P7gf52hM2pRBgmpeVfUAv-1GuA8Pe0e5GC5__T1BGZ_Zxm3SaRFgYgqN-1DSzPqcasvrvw7uuEJGZSWeGLgp2H88nCeerwJKponnx5NtDMx-zU7c13sjA9HLuOQEP2ZoW1_4sOc79-Q&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Salone" loading="lazy">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-uCEGELH9YmQR_E9ISORWHJxu2G5CvxeKni7eZFfj_0ALF9HofVMkXcYv0wCr_Lx23PiLgZHRCF6recoLsyyQ1h_qX6SKlVNiv8XvTTZRqf0uwPCKrxdqVwxn0BRcSPe4OkmvhRfIV67AM1wmUd_q3bekXDkdMEWNgtnzIrzc05ixjvmKI0NB937pa_BjKgFA-zGcb_Z-dr0DVO7SovsxylewLIGJdthsnfyq0YyGnI3bAWtekzjrT4eUWe_dd1XFGRBMqRf7neQfiC5sQ3rtHRIzVoSq6_rF6J1TUtEY2YaTR3uF0wfDQG2sl-Ba6mato1_6CMiUsTTHDBqP0XSJLREKiTMh9ew_O7oPkYo78Ds45BYheYtGOIVq0ZCm8QIvB7hvrYSdcY6nopnExVw-QDJmrIT0QpPqLQZDXLl8Jbdg&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Team" loading="lazy">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-sk3dDaGtxAEcN7TOAlr_skLz_BBNtD1PNSfJde6z3RSahjDBPh4xYJpi4UyUvuG2tMPPXbiOe0JffrnoYQdUDwmW2jXXZCrjGSqLA14Ut4tnnQjYKGfR1jEcL2EN7f72YN_p6igGlIV8J-aT4TArnr_ne5agNlbE_MVmMz1BtjS3d6Cm0ywFYa_4egNPzySn0exzg_i4gNjNgjyU_OnAxHpfFZxw08EHHax8QYVrc7srd72a3BW4ezB2yO55gHtIjrsAhpNjT1ikku773RPUxzWv10DTJUurm7v8HFJ-g8Gw&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Lavoro" loading="lazy">
     </div>
     <div class="about-t">
       <h2>Chi Siamo</h2>
@@ -131,18 +148,59 @@ footer a{color:#888;cursor:pointer}
     </div>
   </div>
 </section>
-<div class="gallery"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-tfNBbRdmfa2TiNiPOWBxL8JSvWmagAUvhZTIT5mp0NlLYOvk3fIlUUKxebWuVrNQn4sOplbrfYkCOo7sCZWnsoVZGDqn1kwLAzi0Gm4knpm-e6lNQXAlyOEEZ_cTtCjEg-gKanUTtlwtQGxxY-i9oDrn_VOpfaIk9WiM3krnFM9V-qicH7Nc5RXl9HM9fyqk1HYnIMVkfbo55leHoSS3MjgY1vHjDb25ZqdV90B9omEwIIvK63wwgJXerD4du-DK5WHvmEhNdTIahKw2Bl2TPBegTi0z1isNU1UPEmDFK8tD-l_3FWP4L9km9fBHdD7zYZwvBRFdmttkH004bkJhErt2S0iBCr1Pob8WPxPpe8Xt_npLylkFKk9Hj17QgexR1aZVLSG4brXCgvh_YzVJ_2kfz9-j3aOv4v1WayQnKZaw&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-uoq0RS0DuMr-v3t1gtB5mlpxA2myw1Tonj47aVedLpgCrzp9hnq5GvqzH3bPSdGqCb_Z-b0qZYIXVH4kj8eQKWHAyp1GMyZz2xvrZJp-hvOOPZtX2Vd8voLssxL6-1DVWznaD6GQEgpaJWPUXNZKAB3E3Jxympg8iF2U8cEaJarnwCKgD2P5tmhZPlLCwdQTCYn4pfKo2HzAEHPV18GzVU68s4ilt8YxVgwsg-3qOrNUJDN2-K-fU8-sp2ih4sxCTqprCWstOd6ificKObuuolCD_R7sNyr0zDos8biK9cMQ&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-sl3D_E_aOhoEYHKxLO_3vNBd875BMFYv58Fmcr5ylScBkSYOxwlshBkwb8_cue2kMX8HCMZMJP7Af5NaWmX4OstBxByyYd2vdiCVmi8b59Q7zuMilHDCDqPG3kRDg-qbmK90qEkjd_985esqMD5FnCOOvbVD3AmX3bm27munYv2_iUZMJEi8sAg5WQyb_u0Ve383qSjkSHpkaZ2zCweXSElbugbVUqiaWOo5XcexuSUrz04B_XmYbkwMYJc3a-JpunBuClA4vq4Fu6jEd9uohXUN1gGzSOi0vut89byKoENDteVOoThdiMzY5pCXjFfe7g2xPG-z4e0QRO9_h7eQhmTUjsHJMvXm8Kug5WuLbIN51gFa1vldNk6DmkWw9B6SNnq8p1_nnAW60Ek1ekXbFZ8d2glt6OMVY91d8gnGs&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-s2ESixSCJtI4-fPcbDXtilWZ5UaV6CWG0lBucKycf1C30AJZzKy88Pt9FakcWAh1bX5O0xH2OKDhaOitXBMi5Q_5yG3Ywn3Q3efCnq7uCQFZKl6t4iiz17hnmBFrFgoXBs0W09Q7yls8vQNqas_XuPTRphl2FzQm68bDSsZMpXrBCMvvAWwSznUje9Vt_Odpv6h0W5ChEg0ZK4y5Zmlu0544BKDui1C2j2ErIIFeYfAefX_Q_wJpMp_nHejwPn0L7MlovzmqGqGleYqvyTFippJ63JQUvdNr7t53mBJy0WooJcsDwTCuiGNolutYlGXETHWvKTa4Lz34HciNJwnGdYoU5ltq9tv0-16-i1_sye8HbV8FYTRCbzFo_nngF7ntpT9B4LgPx6Z9Pjys4KGG8j1aCejVMRuo2yGuZ7Z7U&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-vY3nTfESkWQb1p4fZvGhJ9WzL50U727HWgk2i531csHrSnjIvlZ0hcMAjueuTKJMi21RJpPETohAosN67mclwijJf79i7fTMLsTIDIHVcUB54_c2feSglfT9L8Ha2x-gEcod3RBnw5jGZVFdNHYSyfYp0Nf-GFMYKtAJ631mtB3jyijSMS-gEMDuNg1pU0vdx6YLLFeDiOIw_0K1oFb_Ftgdp0ZYJnqQxW9pSAE3ZxM_3MbbMhayd4tb6M0W4nRRNPmVZ5K9XuMmzQLO8ultP7hvfVj_nnDS_5t6R81hD6vg&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"></div>
-<section class="testi">
-  <h2 class="sec-t">Cosa Dicono di Noi</h2>
-  <p class="sec-s">Recensioni reali da Google Maps</p>
-  <div class="tg"><div class="tc"><div class="stars">★★☆☆☆</div><p>"L'unico negozio dove il barbiere ignora i clienti e si fa i fatti suoi,
+<div class="gallery"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-uCEGELH9YmQR_E9ISORWHJxu2G5CvxeKni7eZFfj_0ALF9HofVMkXcYv0wCr_Lx23PiLgZHRCF6recoLsyyQ1h_qX6SKlVNiv8XvTTZRqf0uwPCKrxdqVwxn0BRcSPe4OkmvhRfIV67AM1wmUd_q3bekXDkdMEWNgtnzIrzc05ixjvmKI0NB937pa_BjKgFA-zGcb_Z-dr0DVO7SovsxylewLIGJdthsnfyq0YyGnI3bAWtekzjrT4eUWe_dd1XFGRBMqRf7neQfiC5sQ3rtHRIzVoSq6_rF6J1TUtEY2YaTR3uF0wfDQG2sl-Ba6mato1_6CMiUsTTHDBqP0XSJLREKiTMh9ew_O7oPkYo78Ds45BYheYtGOIVq0ZCm8QIvB7hvrYSdcY6nopnExVw-QDJmrIT0QpPqLQZDXLl8Jbdg&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-sk3dDaGtxAEcN7TOAlr_skLz_BBNtD1PNSfJde6z3RSahjDBPh4xYJpi4UyUvuG2tMPPXbiOe0JffrnoYQdUDwmW2jXXZCrjGSqLA14Ut4tnnQjYKGfR1jEcL2EN7f72YN_p6igGlIV8J-aT4TArnr_ne5agNlbE_MVmMz1BtjS3d6Cm0ywFYa_4egNPzySn0exzg_i4gNjNgjyU_OnAxHpfFZxw08EHHax8QYVrc7srd72a3BW4ezB2yO55gHtIjrsAhpNjT1ikku773RPUxzWv10DTJUurm7v8HFJ-g8Gw&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-vyPtAODl8QrCyzA7EIKhOLEG1HTtHZ2eeck-fHfObjS8G71FAW02z9BDq8Is28A89_stfVkj1jOg4xOkeHX1Y5Ed2x6s1uJ9g9VyK9YugWvQzfG1igc2x2eIQmYvnxJoKbi8JsLMcZa_fmxJkeiL3QfmvKkw_NxMN1sB85gd7G2fAmWNBLM6GKjRyH5X59Sk37edjgbY6DZDuo58gVigEr6XPrZkKL0WBcvF1E85Xf_yC09Ug7h_AbIrQ4AMwqGmMXVR77F-BVxB2ryC2yz8jRNn8TAlrYcIvPe25miVh03Q-NNJJ4ySXEtQ-Xtv8pYsykQ4VHCdz9e7PHAJKAh7LvQ48ISuEFCEy9ifa9BGptqOej18oANq-htvH9zL_nY-rPNBfUW5sNdNpedgKbHpNEG0t-fBV4PCap5EyaPqs&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-tTvFmP7tlRZN_MJszxZAYhlKZPenhgtdgfPcehyZcFcbNk-Mh42OIo4TiHkPrPndCZjHLZin0wxIB7GqlHOQqqtp_cHeknJOKo_3fnq_HLILniwQozR-odFlaaWgg6OLZZCfwWxBpKkk-pO9NixTm08jdfhZrB4qOZfBolxKjMKKNclJvMa8okJRuuSKhc5QMgqPHvJq7CYnRm07U2N5eG5s6IEX3oL-EtdVBb07T_ExtA29pgCG7Z-gmWmQZVmS-k1WamiD9_Nsvo2Sw-LGHWc6ZvBeX8y85nq0qFafwne_dFQW1OK-uosQqfB0yILvrEbbCwaRlg3ebNx4czf_UNP5jX1BvfN2I0lvaqGIvKUEQ2fDzjCWm69rDP5bSGbsGYc-dqnKCDqwbPaI53sZlNtjcj0Ds83JpjfLjkOPM&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-tdhZ1NJLQtkZznNjFjAFnHWyG0nJbr2yfD8Ux1Namip6sHnwfom9U8_ARdO8Sh5DrcDxCV24RJcw4UAS_USdI4L3l7kQfV5uF55E5rf3F8CMIBSp_eDU2sOJncZIjDMS-aogVcRGxA348in0BMeEMp2OqbYAQBFIUBOIWDYwlXh1GwvgBV8otE70VtOXQlbUAybTv3zp2gu_VMiZnCBXNh29-mrbM3VZtYCaadEJ5Nf7xJNNhlONcsMDJwfwu5hwaYSGGZ7rs4KFV9sppnKhkMd0r9TWVn8qC6isuv0jbcFQ&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"></div>
+<section class="recensioni">
+  <div class="rec-inner">
+    <div class="rec-top">
+      <div class="rec-score">
+        <div class="big-num">3.6</div>
+        <div class="big-stars">★★★☆☆</div>
+        <div class="rec-count">9 recensioni Google</div>
+      </div>
+      <div class="rec-divider"></div>
+      <div class="rec-title"><h2>Cosa dicono<br>i nostri clienti</h2></div>
+    </div>
+    <div class="rec-track" id="rec-track"><div class="rev-card">
+  <div class="rev-header"><img src="https://lh3.googleusercontent.com/a-/ALV-UjWujJFa4hZwbvA9AU7u6hyMrkgLNXMhwZS_avMIDugp2AN84fm9=s128-c0x00000000-cc-rp-mo-ba2" alt="EC" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0"><div class="rev-meta"><div class="rev-name">Eduard Calota</div><div class="rev-when">5 anni fa</div></div></div>
+  <div class="rev-stars">★★☆☆☆</div>
+  <p class="rev-text">"L'unico negozio dove il barbiere ignora i clienti e si fa i fatti suoi,
 Uno dei due barbieri impegna circa 1 ora a taglio, e non sembra interessarsi dei clienti che aspettano.
-Complimenti"</p><div class="name">— Eduard Calota</div></div>
-<div class="tc"><div class="stars">★★★★★</div><p>"Personale cordiale e preparato.
-Prezzi nella media"</p><div class="name">— Nathan</div></div>
-<div class="tc"><div class="stars">★☆☆☆☆</div><p>"Non mi a piaciuto"</p><div class="name">— Gaia Benedetti</div></div>
+Complimenti"</p>
+  <div class="rev-g"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
 </div>
+<div class="rev-card">
+  <div class="rev-header"><img src="https://lh3.googleusercontent.com/a-/ALV-UjVh_qHnRPSntITEqMKFrXnqpA8Q8tNzAzQItVQT6or52ZREut0=s128-c0x00000000-cc-rp-mo-ba2" alt="N" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0"><div class="rev-meta"><div class="rev-name">Nathan</div><div class="rev-when">6 anni fa</div></div></div>
+  <div class="rev-stars">★★★★★</div>
+  <p class="rev-text">"Personale cordiale e preparato.
+Prezzi nella media"</p>
+  <div class="rev-g"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+</div>
+<div class="rev-card">
+  <div class="rev-header"><img src="https://lh3.googleusercontent.com/a-/ALV-UjVPvfXqNJVjbmxyF0K3IRUVYlLN3WR24X1tsTG51Ml7Fk2j8rJq=s128-c0x00000000-cc-rp-mo" alt="GB" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0"><div class="rev-meta"><div class="rev-name">Gaia Benedetti</div><div class="rev-when">7 anni fa</div></div></div>
+  <div class="rev-stars">★☆☆☆☆</div>
+  <p class="rev-text">"Non mi a piaciuto"</p>
+  <div class="rev-g"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+</div>
+<div class="rev-card">
+  <div class="rev-header"><img src="https://lh3.googleusercontent.com/a-/ALV-UjXLSYCuPs-BUixylJFKFufMYY64lu2Tjkn4w-W8VLwX_1F6ZxaU=s128-c0x00000000-cc-rp-mo" alt="NL" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0"><div class="rev-meta"><div class="rev-name">Neli Luli</div><div class="rev-when">5 anni fa</div></div></div>
+  <div class="rev-stars">★★★★★</div>
+  <p class="rev-text">"Molto bravi"</p>
+  <div class="rev-g"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+</div>
+</div>
+    <div class="rec-nav">
+      <button onclick="slide(-1)">←</button>
+      <button onclick="slide(1)">→</button>
+    </div>
+  </div>
 </section>
+<script>
+var cards=document.querySelectorAll('.rev-card'),idx=0,pp=window.innerWidth<700?1:2;
+function show(){cards.forEach(function(c,i){c.style.display=(i>=idx&&i<idx+pp)?'block':'none'})}
+function slide(d){idx=Math.max(0,Math.min(idx+d,cards.length-pp));show()}
+show();
+window.addEventListener('resize',function(){pp=window.innerWidth<700?1:2;show()});
+</script>
 <section class="orari">
   <h2 class="sec-t">Orari di Apertura</h2>
   <table>
@@ -158,11 +216,11 @@ Prezzi nella media"</p><div class="name">— Nathan</div></div>
 <section class="faq">
   <div class="faq-in">
     <h2 class="sec-t">Domande Frequenti</h2>
-    <details><summary>Devo prenotare in anticipo?</summary><p>Consigliamo sempre di prenotare per garantire la disponibilità. Accettiamo anche clienti senza appuntamento quando possibile.</p></details>
-    <details><summary>Quanto dura un trattamento colore?</summary><p>Un colore completo richiede in media 2-3 ore. Per meches o balayage, prevedere 3-4 ore.</p></details>
-    <details><summary>Usate prodotti senza ammoniaca?</summary><p>Sì, offriamo sia colorazioni tradizionali che alternative senza ammoniaca per capelli sensibili.</p></details>
-    <details><summary>Fate acconciature per matrimoni?</summary><p>Assolutamente sì! Offriamo un servizio completo per sposa con prova acconciatura inclusa.</p></details>
-    <details><summary>Quali metodi di pagamento accettate?</summary><p>Accettiamo contanti, carte di credito/debito e pagamenti digitali (Apple Pay, Google Pay).</p></details>
+    <details><summary>Devo prenotare in anticipo?</summary><p>Consigliamo sempre di prenotare. Accettiamo anche senza appuntamento quando possibile.</p></details>
+    <details><summary>Quanto dura un trattamento colore?</summary><p>Un colore completo richiede 2-3 ore. Per meches o balayage, 3-4 ore.</p></details>
+    <details><summary>Usate prodotti senza ammoniaca?</summary><p>Sì, offriamo colorazioni tradizionali e alternative senza ammoniaca.</p></details>
+    <details><summary>Fate acconciature per matrimoni?</summary><p>Sì! Servizio completo per sposa con prova inclusa.</p></details>
+    <details><summary>Quali metodi di pagamento accettate?</summary><p>Contanti, carte e pagamenti digitali (Apple Pay, Google Pay).</p></details>
   </div>
 </section>
 <div id="map"></div>
@@ -174,8 +232,7 @@ L.marker([44.495442,11.342903]).addTo(map).bindPopup('<b>Parrucchiere Uomo</b><b
 <section class="contatti">
   <h2>Contattaci</h2>
   <p style="margin-top:14px">Via dell'Indipendenza, 7, 40125 Bologna</p>
-  <p><a href="tel:+39 380 364 1431">+39 380 364 1431</a></p>
-  <p style="margin-top:18px"><a href="https://wa.me/393803641431" target="_blank" style="background:var(--purple);color:#fff;padding:11px 26px;border-radius:2px;text-decoration:none;display:inline-block">Scrivici su WhatsApp</a></p>
+  <p><a href="tel:+39 380 364 1431" style="color:var(--purple)">+39 380 364 1431</a></p>
 </section>
 <footer>
   <p>© 2025 Parrucchiere Uomo · Via dell'Indipendenza, 7, 40125 Bologna · <a onclick="document.getElementById('pm').classList.add('open')">Privacy Policy</a></p>
@@ -184,10 +241,13 @@ L.marker([44.495442,11.342903]).addTo(map).bindPopup('<b>Parrucchiere Uomo</b><b
   <div class="modal-box">
     <button class="modal-close" onclick="document.getElementById('pm').classList.remove('open')">Chiudi</button>
     <h3>Privacy Policy</h3>
-    <p>Questo sito non raccoglie dati personali, non usa cookie di profilazione e non effettua tracking analytics.</p>
-    <p>Titolare: Parrucchiere Uomo, Via dell'Indipendenza, 7, 40125 Bologna. Contatto: <a href="tel:+39 380 364 1431">+39 380 364 1431</a>.</p>
+    <p>Questo sito non raccoglie dati personali, non usa cookie di profilazione e non effettua tracking.</p>
+    <p>Titolare: Parrucchiere Uomo, Via dell'Indipendenza, 7, 40125 Bologna. Contatto: +39 380 364 1431</p>
     <p>Ultimo aggiornamento: maggio 2025.</p>
   </div>
 </div>
-<a href="https://wa.me/393803641431" class="wa" target="_blank">&#x1F4AC;</a>
+<a href="https://wa.me/393803641431" class="sticky-btn sticky-wa" target="_blank" title="WhatsApp">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.849L.057 23.547a.5.5 0 0 0 .596.596l5.7-1.471A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.9a9.9 9.9 0 0 1-5.031-1.371l-.361-.214-3.732.963.99-3.636-.235-.374A9.861 9.861 0 0 1 2.1 12C2.1 6.534 6.534 2.1 12 2.1S21.9 6.534 21.9 12 17.466 21.9 12 21.9z"/></svg>
+  <span>WhatsApp</span>
+</a>
 </body></html>
